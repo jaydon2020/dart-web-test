@@ -1,6 +1,0 @@
-name: analysis_alt
-description: dart.dev example code.
-
-resolution: workspace
-environment:
-  sdk: ^3.11.0

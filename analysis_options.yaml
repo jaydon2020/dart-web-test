@@ -1,2 +1,6 @@
+include: package:lints/recommended.yaml
+
 analyzer:
-  exclude: [_site, site-shared, src, tmp, tool/get_dart, mediumexporter]
+  exclude:
+    - _site
+    - .dart_tool

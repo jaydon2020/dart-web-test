@@ -1,11 +1,12 @@
-name: dart_dev
+name: gsoc_journey
 publish_to: none
-homepage: https://dart.dev
 
 environment:
   sdk: ^3.11.0
 
 workspace:
-  - examples
   - site
-  - tool/dash_site
+  - tool/journey_site
+
+dev_dependencies:
+  lints: ^6.0.0

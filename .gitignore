@@ -1,16 +1,15 @@
-_cache/
 _site/
-.cache
+.dart_tool/
+build/
+
+.cache/
 .*-cache
 .*-metadata
-.buildlog
-.dart_tool
 .DS_Store
 .env*
-.firebase
-.idea
-.spelling
-.vscode
+.idea/
+.vscode/
+
 *.cache
 *.iml
 *.js.deps
@@ -18,18 +17,8 @@ _site/
 *.pyc
 *.swp
 *.zip
-build
-firebase-debug.log
-node_modules
+
+node_modules/
 pubspec.lock
-package-lock.json
-tmp
-
-# Misc
-trash
-/src/_data/ci.yaml
-
-# SHA Update
-# The script generates the .save file in case you need a rollback.
-*.save
-tool/new-dart-hashes.txt
+tmp/
+trash/
