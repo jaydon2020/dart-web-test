@@ -89,18 +89,46 @@ class JourneyLayout extends PageLayoutBase {
       div(classes: 'section-label', [Component.text(pageSection(page))]),
       h1([Component.text(pageTitle(page))]),
       div(classes: 'doc-actions', [
-        a(href: withBasePath('/resources/'), [Component.text('Download')]),
-        span([Component.text('English')]),
-      ]),
-      div(classes: 'doc-meta', [
-        if (updated is String && updated.isNotEmpty)
-          span([Component.text('Updated: ${displayDate(updated)}')]),
-        if (docId is String && docId.isNotEmpty)
-          span([Component.text('Doc: $docId')]),
-        if (revision is String && revision.isNotEmpty)
-          span([Component.text('Rev: $revision')]),
+        a(classes: 'doc-action primary', href: withBasePath('/resources/'), [
+          span(classes: 'doc-action-icon download-icon', []),
+          span([Component.text('Download')]),
+        ]),
+        div(classes: 'doc-meta', [
+          if (updated is String && updated.isNotEmpty)
+            buildMetaItem(
+              iconClass: 'calendar-icon',
+              label: 'Updated',
+              value: displayDate(updated),
+            ),
+          if (docId is String && docId.isNotEmpty)
+            buildMetaItem(
+              iconClass: 'document-icon',
+              label: 'Document',
+              value: docId,
+            ),
+          if (revision is String && revision.isNotEmpty)
+            buildMetaItem(
+              iconClass: 'revision-icon',
+              label: 'Revision',
+              value: revision,
+            ),
+        ]),
       ]),
       if (description.isNotEmpty) p([Component.text(description)]),
+    ]);
+  }
+
+  Component buildMetaItem({
+    required String iconClass,
+    required String label,
+    required String value,
+  }) {
+    return span(classes: 'doc-meta-item', [
+      span(classes: 'doc-meta-icon $iconClass', []),
+      span(classes: 'doc-meta-copy', [
+        span(classes: 'doc-meta-label', [Component.text(label)]),
+        span(classes: 'doc-meta-value', [Component.text(value)]),
+      ]),
     ]);
   }
 

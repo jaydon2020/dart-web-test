@@ -62,6 +62,11 @@ class SiteHeader extends StatelessComponent {
           action: withBasePath('/search/'),
           method: FormMethod.get,
           [
+            span(
+              classes: 'search-icon',
+              attributes: {'aria-hidden': 'true'},
+              [],
+            ),
             input(
               classes: 'search-input',
               type: InputType.search,
@@ -71,6 +76,7 @@ class SiteHeader extends StatelessComponent {
                 'aria-label': 'Search the site',
               },
             ),
+            span(classes: 'search-shortcut', [Component.text('Ctrl K')]),
             button(
               classes: 'search-button',
               type: ButtonType.submit,

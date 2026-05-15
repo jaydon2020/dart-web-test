@@ -14,17 +14,19 @@ class SiteSidenav extends StatelessComponent {
     final sections = buildNavigation(context.pages);
 
     return aside(id: 'site-sidenav', classes: 'site-sidenav', [
-      div(classes: 'sidenav-titlebar', [
-        div(classes: 'sidenav-title', [
-          Component.text('AGL Bluetooth Integration Guide'),
-        ]),
-        a(
-          classes: 'sidenav-home',
-          href: withBasePath('/'),
-          attributes: {'aria-label': 'Open home page'},
-          [Component.text('Home')],
-        ),
-      ]),
+      button(
+        classes: 'sidenav-collapse-button',
+        type: ButtonType.button,
+        attributes: {
+          'aria-label': 'Collapse navigation',
+          'aria-controls': 'site-sidenav',
+          'aria-expanded': 'true',
+          'data-sidenav-collapse': '',
+        },
+        [
+          span([]),
+        ],
+      ),
       nav(classes: 'sidenav-nav', [
         for (final navSection in sections)
           details(
@@ -64,14 +66,7 @@ class SiteSidenav extends StatelessComponent {
             'aria-label': 'Built with Jaspr',
           },
           [
-            img(
-              classes: 'jaspr-credit-logo',
-              src: withBasePath('/assets/img/jaspr-logo.png'),
-              alt: 'Jaspr logo',
-              width: 28,
-              height: 28,
-            ),
-            span([Component.text('Built with Jaspr')]),
+            const JasprBadge.darkTwoTone(), // Dark background, blue icon, light text
           ],
         ),
       ]),

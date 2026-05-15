@@ -48,6 +48,66 @@
     });
   }
 
+  function setupSidenavCollapse() {
+    const button = document.querySelector('[data-sidenav-collapse]');
+    const storageKey = 'journey:sidenav-collapsed';
+    if (!button) return;
+
+    function setCollapsed(collapsed) {
+      document.body.classList.toggle('sidenav-collapsed', collapsed);
+      button.setAttribute('aria-expanded', String(!collapsed));
+      button.setAttribute(
+        'aria-label',
+        collapsed ? 'Expand navigation' : 'Collapse navigation',
+      );
+      try {
+        window.localStorage.setItem(storageKey, collapsed ? 'true' : 'false');
+      } catch (error) {
+        // Ignore storage failures; the control still works for this page view.
+      }
+    }
+
+    try {
+      setCollapsed(window.localStorage.getItem(storageKey) === 'true');
+    } catch (error) {
+      setCollapsed(false);
+    }
+
+    button.addEventListener('click', () => {
+      setCollapsed(!document.body.classList.contains('sidenav-collapsed'));
+    });
+  }
+
+  function setupSearchShortcut() {
+    const input = document.querySelector('.header-search input[name="q"]');
+    if (!input) return;
+
+    document.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        input.focus();
+        input.select();
+      }
+    });
+  }
+
+  function setupSearchFocusState() {
+    const form = document.querySelector('.header-search');
+    if (!form) return;
+
+    form.addEventListener('focusin', () => {
+      document.body.classList.add('search-focused');
+    });
+
+    form.addEventListener('focusout', () => {
+      window.setTimeout(() => {
+        if (!form.contains(document.activeElement)) {
+          document.body.classList.remove('search-focused');
+        }
+      }, 0);
+    });
+  }
+
   async function setupSearch() {
     const page = document.querySelector('[data-search-page]');
     if (!page) return;
@@ -124,5 +184,8 @@
   }
 
   setupMenu();
+  setupSidenavCollapse();
+  setupSearchShortcut();
+  setupSearchFocusState();
   setupSearch();
 }());
