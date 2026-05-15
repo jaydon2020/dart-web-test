@@ -42,7 +42,7 @@ class JourneyLayout extends PageLayoutBase {
   @override
   Component buildBody(Page page, Component child) {
     return Component.fragment([
-      const Document.body(attributes: {'class': 'journey-site'}),
+      const Document.body(attributes: {'class': 'docs-site'}),
       a(
         id: 'skip-to-content',
         href: '#main-content',
@@ -55,6 +55,7 @@ class JourneyLayout extends PageLayoutBase {
           id: 'main-content',
           classes: 'content-shell',
           [
+            buildDocumentTools(page),
             article(classes: articleClasses(page), [
               buildPageHeader(page),
               div(classes: 'content-body', [child]),
@@ -68,12 +69,37 @@ class JourneyLayout extends PageLayoutBase {
     ]);
   }
 
+  Component buildDocumentTools(Page page) {
+    return div(classes: 'doc-tools', [
+      div(classes: 'breadcrumbs', [
+        a(href: withBasePath('/'), [Component.text('Home')]),
+        span([Component.text('/')]),
+        span([Component.text(pageTitle(page))]),
+      ]),
+    ]);
+  }
+
   Component buildPageHeader(Page page) {
     final description = pageDescription(page);
+    final updated = page.data.page['updated'];
+    final docId = page.data.page['docId'];
+    final revision = page.data.page['revision'];
 
     return header(classes: 'page-header', [
       div(classes: 'section-label', [Component.text(pageSection(page))]),
       h1([Component.text(pageTitle(page))]),
+      div(classes: 'doc-actions', [
+        a(href: withBasePath('/resources/'), [Component.text('Download')]),
+        span([Component.text('English')]),
+      ]),
+      div(classes: 'doc-meta', [
+        if (updated is String && updated.isNotEmpty)
+          span([Component.text('Updated: ${displayDate(updated)}')]),
+        if (docId is String && docId.isNotEmpty)
+          span([Component.text('Doc: $docId')]),
+        if (revision is String && revision.isNotEmpty)
+          span([Component.text('Rev: $revision')]),
+      ]),
       if (description.isNotEmpty) p([Component.text(description)]),
     ]);
   }

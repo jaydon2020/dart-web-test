@@ -1,5 +1,5 @@
 name: journey_site
-description: Tooling for Jaydon's GSoC journey site.
+description: Tooling for Jaydon's AGL Bluetooth Integration docs site.
 publish_to: none
 
 resolution: workspace

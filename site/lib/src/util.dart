@@ -59,7 +59,8 @@ String pageSection(Page page) {
 }
 
 bool sameUrl(String currentUrl, String targetUrl) =>
-    _stripTrailingSlash(currentUrl) == _stripTrailingSlash(targetUrl);
+    _stripTrailingSlash(_withoutFragment(currentUrl)) ==
+    _stripTrailingSlash(_withoutFragment(targetUrl));
 
 String displayDate(String? value) {
   if (value == null || value.isEmpty) return '';
@@ -94,3 +95,5 @@ String _stripTrailingSlash(String value) {
   if (value.length <= 1) return value;
   return value.endsWith('/') ? value.substring(0, value.length - 1) : value;
 }
+
+String _withoutFragment(String value) => value.split('#').first;

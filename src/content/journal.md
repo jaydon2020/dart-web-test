@@ -1,9 +1,12 @@
 ---
-title: "Journal"
+title: "Journey journal"
 description: >-
-  Weekly updates from the GSoC 2026 project.
+  Weekly updates from the Automotive Grade Linux Bluetooth integration project.
 layout: journey
-section: Weekly Logs
+section: Journey
+updated: 2026-05-15
+docId: AGL-BT-200
+revision: Draft
 ---
 
 ## Weekly logs
@@ -20,3 +23,4 @@ Each weekly entry should capture:
 - what comes next
 
 Short, honest updates beat polished summaries that arrive too late.
+

@@ -1,32 +1,35 @@
 ---
 title: "Week 00: Setup and intent"
 description: >-
-  Preparing the project space, site structure, and writing rhythm before the
-  main GSoC work begins.
-publishDate: 2026-05-14
+  Preparing the project space, documentation structure, and BlueZ profile
+  checklist before the main GSoC work begins.
+publishDate: 2026-05-15
 week: "00"
 status: "Planning"
 readingTime: "3 min read"
 layout: journal
-section: Weekly Logs
+section: Journey
 tags:
   - setup
   - planning
+  - bluez
 ---
 
 ## What happened
 
-The first step was turning the full upstream documentation checkout into a
-smaller Jaspr site for personal GSoC documentation.
-The site now has a docs-style layout, a sidenav, and local search.
+The first setup pass turned the site into a focused documentation space for
+Automotive Grade Linux Bluetooth Integration.
+The documentation now separates the public home page from the technical guide,
+and the BlueZ stack page starts the profile verification checklist.
 
 ## Decisions
 
 - Keep the site static so GitHub Pages can host it.
 - Use weekly Markdown entries as the main writing format.
-- Keep the navigation close to the project timeline.
+- Track BlueZ profiles as testable documentation units.
 
 ## Next
 
-Replace this starter note with the first real project update once the
-proposal, milestones, and mentor feedback are ready to publish.
+Replace this starter note with the first real project update once the accepted
+proposal, milestones, hardware setup, and mentor feedback are ready to publish.
+

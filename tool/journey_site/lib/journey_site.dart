@@ -8,7 +8,7 @@ class JourneySiteCommandRunner extends CommandRunner<int> {
   JourneySiteCommandRunner()
     : super(
         'dart run journey_site',
-        "Tooling for Jaydon's GSoC journey site.",
+        "Tooling for Jaydon's AGL Bluetooth Integration docs site.",
       ) {
     addCommand(BuildSiteCommand());
     addCommand(CheckAllCommand());

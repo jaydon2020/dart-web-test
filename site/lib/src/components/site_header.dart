@@ -17,18 +17,24 @@ class SiteHeader extends StatelessComponent {
           classes: 'brand',
           href: withBasePath('/'),
           [
-            span(classes: 'brand-mark', [Component.text('J')]),
+            span(classes: 'brand-mark', [Component.text('AGL')]),
             span(classes: 'brand-text', [
-              span(classes: 'brand-title', [Component.text('Jaydon')]),
-              span(classes: 'brand-subtitle', [Component.text('GSoC 2026')]),
+              span(classes: 'brand-title', [Component.text('Bluetooth')]),
+              span(classes: 'brand-subtitle', [
+                Component.text('Integration Guide'),
+              ]),
             ]),
           ],
         ),
         nav(classes: 'top-nav', [
           _HeaderLink(
-            title: 'Project',
+            title: 'Guide',
             href: '/project/',
-            active: currentUrl.startsWith('/project'),
+            active:
+                currentUrl.startsWith('/project') ||
+                currentUrl.startsWith('/getting-started') ||
+                currentUrl.startsWith('/architecture') ||
+                currentUrl.startsWith('/bluez'),
           ),
           _HeaderLink(
             title: 'Journal',
@@ -61,7 +67,7 @@ class SiteHeader extends StatelessComponent {
               type: InputType.search,
               name: 'q',
               attributes: {
-                'placeholder': 'Search',
+                'placeholder': 'Search document',
                 'aria-label': 'Search the site',
               },
             ),
@@ -69,7 +75,7 @@ class SiteHeader extends StatelessComponent {
               classes: 'search-button',
               type: ButtonType.submit,
               attributes: {'aria-label': 'Submit search'},
-              [Component.text('Search')],
+              [Component.text('Go')],
             ),
           ],
         ),

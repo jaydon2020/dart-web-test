@@ -1,7 +1,7 @@
-title: "Jaydon's GSoC 2026 Journey"
-titleBase: "Jaydon's GSoC 2026 Journey"
+title: "AGL Bluetooth Integration"
+titleBase: "AGL Bluetooth Integration"
 description: >-
-  Weekly notes, project decisions, and technical reports from Jaydon's
-  Google Summer of Code 2026 work.
+  Weekly notes, BlueZ profile documentation, and technical reports from
+  Jaydon's Google Summer of Code 2026 work on Automotive Grade Linux.
 url: ""
 base: false

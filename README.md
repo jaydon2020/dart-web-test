@@ -1,11 +1,12 @@
-# Jaydon's GSoC 2026 Journey
+# AGL Bluetooth Integration Docs
 
-This repository builds a compact Jaspr Content site for documenting
-Jaydon's Google Summer of Code 2026 journey.
+This repository builds Jaydon's GSoC 2026 documentation site for Automotive
+Grade Linux Bluetooth Integration.
 
 The site is intentionally static so it can be deployed to GitHub Pages.
-It includes a docs-style sidenav, weekly journal pages, and local
-client-side search generated at build time.
+It includes a standalone home page, a dark docs view with sidenav, weekly
+journal pages, BlueZ profile notes, and local client-side search generated at
+build time.
 
 ## Commands
 
@@ -20,6 +21,7 @@ dart run journey_site check-all
 
 Markdown pages live in `src/content`.
 Weekly updates live under `src/content/journal`.
+The BlueZ verification page lives at `src/content/bluez.md`.
 
 Journal pages use this front matter:
 
@@ -27,8 +29,9 @@ Journal pages use this front matter:
 ---
 title: "Week 00: Community bonding"
 description: "Planning notes before coding starts."
-publishDate: 2026-05-14
+publishDate: 2026-05-15
 week: "00"
 layout: journal
 ---
 ```
+

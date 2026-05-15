@@ -1,6 +1,7 @@
 # AGENTS.md
 
-This repository contains Jaydon's GSoC 2026 journey site.
+This repository contains Jaydon's GSoC 2026 Automotive Grade Linux Bluetooth
+Integration documentation site.
 It is a static Jaspr Content site with a small Dart CLI wrapper.
 
 ## Project structure
@@ -28,3 +29,4 @@ Prefer short weekly updates with clear headings, dates, and links to work.
 ## Coding guidelines
 
 Follow Effective Dart and the existing local style.
+

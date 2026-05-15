@@ -1,26 +1,40 @@
 ---
-title: "Project"
+title: "Automotive Grade Linux Bluetooth Integration"
 description: >-
-  The working project brief, goals, and success criteria for the GSoC 2026
-  journey.
+  Project overview for integrating and validating Bluetooth behavior in an
+  Automotive Grade Linux image.
 layout: journey
-section: Proposal
+section: Guide
+updated: 2026-05-15
+docId: AGL-BT-000
+revision: Draft
 ---
 
 ## Goal
 
-Document the migration and learning process clearly enough that another
-developer can follow the decisions, tradeoffs, and implementation details.
+Build a practical documentation trail for Bluetooth integration work in
+Automotive Grade Linux.
+The site focuses on the pieces a developer needs while validating BlueZ:
+profiles, tools, logs, test flows, and the decisions made during the GSoC
+project.
 
-## Success criteria
+## Scope
 
-- Weekly logs explain what changed and why.
-- Project pages stay useful after the program ends.
-- Reports connect technical work to outcomes.
-- The site remains simple to build and deploy.
+- Document BlueZ profile behavior that matters to an in-vehicle infotainment
+  system.
+- Track verification commands and expected observations.
+- Keep weekly GSoC progress close to the technical work.
+- Turn important implementation lessons into reports.
 
-## Working notes
+## Non-goals
 
-This page is intentionally a living brief.
-As the project scope firms up, update this page with the accepted proposal,
-mentor expectations, milestones, and links to relevant pull requests.
+- Replace upstream BlueZ documentation.
+- Maintain a complete product manual for every AGL image.
+- Hide experimental notes before the project stabilizes.
+
+## Project outputs
+
+The main outputs are a static documentation site, a searchable BlueZ profile
+reference, weekly journal entries, and milestone reports that explain what was
+tested and why it matters.
+

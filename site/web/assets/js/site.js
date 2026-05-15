@@ -52,13 +52,15 @@
     const page = document.querySelector('[data-search-page]');
     if (!page) return;
 
-    const input = document.getElementById('search-query');
+    const input = document.querySelector('.header-search input[name="q"]');
     const results = document.getElementById('search-results');
     const status = document.getElementById('search-status');
     const params = new URLSearchParams(window.location.search);
     const initialQuery = params.get('q') || '';
 
-    input.value = initialQuery;
+    if (input) {
+      input.value = initialQuery;
+    }
 
     let index = [];
     try {
@@ -74,7 +76,7 @@
       results.innerHTML = '';
 
       if (!query) {
-        status.textContent = 'Enter a search term.';
+        status.textContent = 'Use the header search to find documentation.';
         return;
       }
 
@@ -103,17 +105,21 @@
       }).join('');
     }
 
-    page.querySelector('form').addEventListener('submit', (event) => {
-      event.preventDefault();
-      const query = input.value.trim();
-      const nextUrl = query
-        ? `${withBasePath('/search/')}?q=${encodeURIComponent(query)}`
-        : withBasePath('/search/');
-      window.history.replaceState(null, '', nextUrl);
-      render(query);
-    });
+    const form = input ? input.form : null;
+    if (form) {
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const query = input.value.trim();
+        const nextUrl = query
+          ? `${withBasePath('/search/')}?q=${encodeURIComponent(query)}`
+          : withBasePath('/search/');
+        window.history.replaceState(null, '', nextUrl);
+        render(query);
+      });
 
-    input.addEventListener('input', () => render(input.value));
+      input.addEventListener('input', () => render(input.value));
+    }
+
     render(initialQuery);
   }
 

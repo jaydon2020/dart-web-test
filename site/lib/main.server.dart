@@ -6,6 +6,7 @@ import 'package:path/path.dart' as path;
 import 'main.server.options.dart';
 import 'src/extensions/base_path_extension.dart';
 import 'src/extensions/journey_heading_anchors_extension.dart';
+import 'src/layouts/home_layout.dart';
 import 'src/layouts/journal_layout.dart';
 import 'src/layouts/journey_layout.dart';
 import 'src/outputs/search_index_output.dart';
@@ -50,6 +51,7 @@ void main() {
           const BasePathExtension(),
         ],
         layouts: const [
+          HomeLayout(),
           JourneyLayout(),
           JournalLayout(),
         ],
